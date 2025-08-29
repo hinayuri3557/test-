@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>チケット抽選ページ直通リンク</title>
+  <meta name="description" content="Pia 抽選販売ページへ直接遷移するための送信フォーム" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+      "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, Arial, sans-serif; line-height: 1.6;
+      background: #0f172a; color: #e2e8f0;
+    }
+    .wrap {
+      max-width: 720px; margin: 6vh auto; padding: 24px;
+      background: rgba(30,41,59,0.6); border: 1px solid #334155; border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.7);
+    }
+    h1 { font-size: 1.6rem; margin: 0 0 8px; }
+    p { margin: 0 0 16px; }
+    .card {
+      display: grid; gap: 16px; padding: 16px; border: 1px dashed #475569; border-radius: 12px;
+      background: rgba(15,23,42,0.6);
+    }
+    .btn {
+      appearance: none; border: none; cursor: pointer; font-weight: 700; font-size: 1.05rem;
+      padding: 14px 18px; border-radius: 12px; width: 100%;
+      background: linear-gradient(180deg,#60a5fa,#2563eb);
+      color: white; transition: transform .06s ease, filter .2s ease;
+    }
+    .btn:hover { filter: brightness(1.05); }
+    .btn:active { transform: translateY(1px) scale(.995); }
+    .meta { font-size: .9rem; color: #94a3b8; }
+    .row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .copy {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background: #0b1220; border: 1px solid #1f2937; border-radius: 8px; padding: 10px; overflow:auto;
+      color: #cbd5e1; font-size: .9rem;
+    }
+    .foot { margin-top: 20px; font-size: .85rem; color: #94a3b8; }
+    @media (min-width: 560px) {
+      .row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+  <script>
+    // Optional: allow quick keyboard submit with Enter
+    document.addEventListener('keydown', function(e){
+      if ((e.key === 'Enter' || e.keyCode === 13) && !e.target.matches('input,button,textarea')) {
+        const f = document.getElementById('ticketForm');
+        if (f) f.submit();
+      }
+    });
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <h1>チケット抽選ページ直通リンク</h1>
+    <p class="meta">以下のボタンから <strong>Pia</strong> の抽選販売ページに直接遷移します（<span>POST</span>で送信）。</p>
+
+    <div class="card">
+      <!-- Main POST form -->
+      <form id="ticketForm" action="https://va.pia.jp/prettywoman25spi/entrance.jsp" method="POST" target="_blank" rel="noopener">
+        <input type="hidden" name="slcd" value="VP140">
+        <input type="hidden" name="acpt_no" value="1064471444451311">
+        <button type="submit" class="btn">チケットの購入はこちら（新しいタブで開く）</button>
+      </form>
+
+      <div class="row">
+        <!-- Fallback: JSでフォーム送信（同動作、見た目だけ別ボタン） -->
+        <button class="btn" onclick="document.getElementById('ticketForm').submit()">うまく開かない場合はこちら</button>
+        <!-- Info: 直リンク（GET）は効かないため説明のみ -->
+        <a class="btn" href="https://va.pia.jp/prettywoman25spi/entrance.jsp" target="_blank" rel="noopener">Pia トップへ（参考：GETアクセス）</a>
+      </div>
+    </div>
+
+    <section class="foot">
+      <p>※ 本ページは、提供されたアクセス情報（hidden フィールド）をそのまま送信するだけの静的ページです。</p>
+      <div class="copy">
+<pre>&lt;form action="https://va.pia.jp/prettywoman25spi/entrance.jsp" method="POST"&gt;
+  &lt;input type="hidden" name="slcd" value="VP140"&gt;
+  &lt;input type="hidden" name="acpt_no" value="1064471444451311"&gt;
+  &lt;input type="submit" class="btn" value="チケットの購入はこちら"&gt;
+&lt;/form&gt;</pre>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
